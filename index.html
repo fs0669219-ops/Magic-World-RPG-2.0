@@ -59,6 +59,13 @@ footer{text-align:center;padding:45px 15px;color:#c5c8dc}footer b{color:var(--go
 <div class="modal" id="modal"><div class="box"><button class="close" id="close">×</button><h2 id="title">Entre no Magic World</h2><form id="form"><input id="name" placeholder="Nome do jogador" required><input type="email" placeholder="Seu e-mail" required><input type="password" placeholder="Sua senha (mínimo 8 caracteres)" minlength="8" required><button class="primary">CONTINUAR ✦</button></form><p class="notice" id="notice">A interface está pronta. Para autenticação real, conecte este formulário ao banco de dados do projeto.</p><p class="switch" id="switch">Já possui uma conta? <button id="toLogin">Entrar</button></p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
+    const SUPABASE_URL = "COLE_SUA_PROJECT_URL";
+const SUPABASE_KEY = "COLE_SUA_PUBLISHABLE_KEY";
+
+const supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
 const nav=document.getElementById('nav');document.getElementById('menu').onclick=()=>nav.classList.toggle('open');nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
 const modal=document.getElementById('modal'),title=document.getElementById('title'),form=document.getElementById('form'),name=document.getElementById('name'),notice=document.getElementById('notice'),sw=document.getElementById('switch');
 function open(mode){modal.classList.add('show');let reg=mode==='register';title.textContent=reg?'Abra seu grimório':'Entre no Magic World';name.hidden=!reg;name.required=reg;form.reset();notice.textContent='A interface está pronta. Para autenticação real, conecte este formulário ao banco de dados do projeto.';sw.innerHTML=reg?'Já possui uma conta? <button id="toLogin">Entrar</button>':'Ainda não tem conta? <button id="toRegister">Criar conta</button>';let b=sw.querySelector('button');b.onclick=()=>open(reg?'login':'register')}
