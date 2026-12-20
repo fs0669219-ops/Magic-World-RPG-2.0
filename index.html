@@ -28,13 +28,37 @@ body {
   min-height: 100vh;
   color: var(--white);
   font-family: Nunito, Arial, sans-serif;
-  background:
-    linear-gradient(180deg, #07132633, #080d20e8),
-    url("assets/tela-inicial-castelo.jpg") center 28% / cover fixed;
-}
 
-a { color: inherit; text-decoration: none; }
-button { font: inherit; cursor: pointer; }
+  background-color: #071a3b;
+
+  background-image:
+    radial-gradient(
+      ellipse at 15% 15%,
+      rgba(30, 100, 220, 0.38),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 85% 25%,
+      rgba(100, 65, 210, 0.30),
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 50% 90%,
+      rgba(20, 110, 210, 0.30),
+      transparent 50%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(5, 22, 55, 0.30),
+      rgba(5, 12, 38, 0.75)
+    ),
+    url("assets/tela-inicial-castelo.jpg");
+
+  background-position: center, center, center, center, center 28%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
 
 header {
   position: sticky;
