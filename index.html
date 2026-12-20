@@ -1,73 +1,1040 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#10102d">
 <title>Magic World RPG</title>
+
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--green:#00d18a;--blue:#35bfff;--red:#ff4968;--purple:#9b72ff;--gold:#ffd36e;--white:#fff8e9}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--white);font-family:Nunito,Arial,sans-serif;min-height:100vh;background-color:#080d20;background-image:linear-gradient(180deg,rgba(7,19,38,.20),rgba(8,13,32,.58) 52%,rgba(8,13,32,.92)),url("assets/tela-inicial-castelo.jpg");background-position:center 28%;background-size:cover;background-repeat:no-repeat;background-attachment:fixed}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 10% 15%,#00d18a22,transparent 30%),radial-gradient(ellipse at 90% 25%,#9b72ff30,transparent 35%),radial-gradient(ellipse at 50% 80%,#35bfff18,transparent 40%)}
-a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px clamp(16px,5vw,65px);background:#080d20eF;border-bottom:1px solid #ffd36e66;backdrop-filter:blur(14px)}
-.logo{font:800 17px Cinzel,serif;letter-spacing:2px;color:var(--gold)}.logo span{color:var(--green)}
-nav{display:flex;gap:25px;font-size:13px;font-weight:800}nav a:hover{color:var(--gold)}
-.enter,.primary{border:0;border-radius:7px;padding:12px 22px;font-weight:900;letter-spacing:1px;color:#171126;background:linear-gradient(110deg,var(--gold),#fff0a9,var(--gold));box-shadow:0 0 22px #ffd36e55}
-.menu{display:none;background:transparent;color:white;border:1px solid #ffffff66;padding:8px}
-.hero{min-height:690px;display:grid;place-items:center;text-align:center;padding:90px 20px 100px}
-.hero-inner{max-width:850px}.kicker{color:var(--gold);font-size:11px;letter-spacing:4px;font-weight:900}
-h1,h2,h3{font-family:Cinzel,Georgia,serif}h1{font-size:clamp(58px,11vw,116px);line-height:.92;letter-spacing:5px;margin:24px 0;text-shadow:0 0 30px #35bfff99,0 5px 4px #000}
-h1 span{background:linear-gradient(90deg,var(--green),var(--blue),var(--purple),var(--red),var(--gold));background-clip:text;color:transparent}
-.hero p{font-size:clamp(16px,2.2vw,21px);text-shadow:0 2px 8px #000;margin:25px 0 30px}
-.actions{display:flex;justify-content:center;gap:13px;flex-wrap:wrap}.secondary{padding:11px 20px;border:1px solid var(--blue);border-radius:7px;background:#08152bcc;font-weight:900}
-main section:not(.hero){max-width:1200px;margin:28px auto;padding:55px clamp(18px,5vw,60px);border:1px solid #ffffff24;border-radius:16px;background:linear-gradient(135deg,#0b1734eF,#11102beF);box-shadow:0 18px 55px #0008}
-.heading{text-align:center;max-width:720px;margin:0 auto 35px}.heading h2{font-size:clamp(30px,5vw,48px);margin:13px 0}.heading p,.copy p{color:#d8d9ee;line-height:1.8}
-.rainbow{background:linear-gradient(90deg,var(--green),var(--blue),var(--purple),var(--red),var(--gold));background-clip:text;color:transparent}
-.realms{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.realm{border:1px solid var(--tone);border-radius:12px;padding:20px 12px;text-align:center;background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 22%,#10142e),#080d20);transition:.25s}
-.realm:hover{transform:translateY(-7px);box-shadow:0 10px 35px color-mix(in srgb,var(--tone) 40%,transparent)}
-.realm img{width:100%;height:170px;object-fit:contain;filter:drop-shadow(0 0 15px color-mix(in srgb,var(--tone) 55%,transparent))}
-.realm h3{color:var(--tone);letter-spacing:2px;margin:12px 0 5px}.realm small{color:#ddd}
-.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}
-.gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 180px;gap:12px}.tile{position:relative;overflow:hidden;border-radius:10px;border:1px solid #ffffff44}.tile:first-child{grid-row:span 2}
-.tile img{width:100%;height:100%;object-fit:cover;transition:.35s}.tile:hover img{transform:scale(1.06)}.tile b{position:absolute;bottom:12px;left:14px;text-shadow:0 2px 8px #000;font-family:Cinzel}
-.book{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;align-items:center}.book img{width:100%;max-height:260px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 25px #00d18a77)}
-.character{display:grid;grid-template-columns:.7fr 1.3fr;gap:35px;align-items:center}.character img{max-height:230px;max-width:100%;display:block;margin:auto;image-rendering:pixelated}
-footer{text-align:center;padding:45px 15px;color:#c5c8dc}footer b{color:var(--gold)}
-.modal{display:none;position:fixed;inset:0;z-index:30;background:#000c;place-items:center;padding:18px}.modal.show{display:grid}.box{position:relative;width:min(430px,100%);background:#10152e;border:1px solid var(--gold);border-radius:14px;padding:30px;box-shadow:0 0 45px #9b72ff55}.box h2{text-align:center;color:var(--gold)}.box input{width:100%;padding:13px;margin:6px 0;border-radius:6px;border:1px solid #52628c;background:#080d20;color:white}.box form button{width:100%;padding:14px;margin-top:10px}.close{position:absolute;right:14px;top:8px;border:0;background:none;color:white;font-size:27px}.switch{text-align:center;color:#ddd;font-size:13px}.switch button{border:0;background:none;color:var(--blue);font-weight:900}.notice{text-align:center;color:var(--gold);font-size:12px;line-height:1.5}
-@media(max-width:760px){.realms{grid-template-columns:repeat(2,1fr)}.split,.book,.character{grid-template-columns:1fr}.hero{min-height:570px}.gallery{grid-template-rows:145px 145px}}
-@media(max-width:560px){header{flex-wrap:wrap}nav{display:none;order:4;width:100%;flex-direction:column;gap:0}nav.open{display:flex}nav a{padding:9px}.menu{display:block;order:3}.enter{margin-left:auto}.realm img{height:125px}.realm{padding:14px 8px}main section:not(.hero){margin:14px 10px;padding:35px 16px}}
-</style></head>
+:root{
+--green:#00d18a;
+--blue:#35bfff;
+--red:#ff4968;
+--purple:#9b72ff;
+--gold:#ffd36e;
+--white:#fff8e9;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+color:var(--white);
+font-family:Nunito,Arial,sans-serif;
+min-height:100vh;
+background-color:#080d20;
+background-image:
+linear-gradient(180deg,rgba(7,19,38,.20),rgba(8,13,32,.58) 52%,rgba(8,13,32,.92)),
+url("assets/tela-inicial-castelo.jpg");
+background-position:center 28%;
+background-size:cover;
+background-repeat:no-repeat;
+background-attachment:fixed;
+}
+
+body:after{
+content:"";
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
+background:
+radial-gradient(ellipse at 10% 15%,#00d18a22,transparent 30%),
+radial-gradient(ellipse at 90% 25%,#9b72ff30,transparent 35%),
+radial-gradient(ellipse at 50% 80%,#35bfff18,transparent 40%);
+}
+
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+
+header{
+position:sticky;
+top:0;
+z-index:10;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px;
+padding:13px clamp(16px,5vw,65px);
+background:#080d20ef;
+border-bottom:1px solid #ffd36e66;
+backdrop-filter:blur(14px);
+}
+
+.logo{
+font:800 17px Cinzel,serif;
+letter-spacing:2px;
+color:var(--gold);
+}
+
+.logo span{color:var(--green)}
+
+nav{
+display:flex;
+gap:25px;
+font-size:13px;
+font-weight:800;
+}
+
+nav a:hover{color:var(--gold)}
+
+.enter,.primary{
+border:0;
+border-radius:7px;
+padding:12px 22px;
+font-weight:900;
+letter-spacing:1px;
+color:#171126;
+background:linear-gradient(110deg,var(--gold),#fff0a9,var(--gold));
+box-shadow:0 0 22px #ffd36e55;
+}
+
+button:disabled{
+opacity:.6;
+cursor:wait;
+}
+
+.menu{
+display:none;
+background:transparent;
+color:white;
+border:1px solid #ffffff66;
+padding:8px;
+}
+
+.hero{
+min-height:690px;
+display:grid;
+place-items:center;
+text-align:center;
+padding:90px 20px 100px;
+}
+
+.hero-inner{max-width:850px}
+
+.kicker{
+color:var(--gold);
+font-size:11px;
+letter-spacing:4px;
+font-weight:900;
+}
+
+h1,h2,h3{font-family:Cinzel,Georgia,serif}
+
+h1{
+font-size:clamp(58px,11vw,116px);
+line-height:.92;
+letter-spacing:5px;
+margin:24px 0;
+text-shadow:0 0 30px #35bfff99,0 5px 4px #000;
+}
+
+h1 span{
+background:linear-gradient(90deg,var(--green),var(--blue),var(--purple),var(--red),var(--gold));
+background-clip:text;
+color:transparent;
+}
+
+.hero p{
+font-size:clamp(16px,2.2vw,21px);
+text-shadow:0 2px 8px #000;
+margin:25px 0 30px;
+}
+
+.actions{
+display:flex;
+justify-content:center;
+gap:13px;
+flex-wrap:wrap;
+}
+
+.secondary{
+padding:11px 20px;
+border:1px solid var(--blue);
+border-radius:7px;
+background:#08152bcc;
+font-weight:900;
+color:white;
+}
+
+main section:not(.hero){
+max-width:1200px;
+margin:28px auto;
+padding:55px clamp(18px,5vw,60px);
+border:1px solid #ffffff24;
+border-radius:16px;
+background:linear-gradient(135deg,#0b1734ef,#11102bef);
+box-shadow:0 18px 55px #0008;
+}
+
+.heading{
+text-align:center;
+max-width:720px;
+margin:0 auto 35px;
+}
+
+.heading h2{
+font-size:clamp(30px,5vw,48px);
+margin:13px 0;
+}
+
+.heading p,.copy p{
+color:#d8d9ee;
+line-height:1.8;
+}
+
+.rainbow{
+background:linear-gradient(90deg,var(--green),var(--blue),var(--purple),var(--red),var(--gold));
+background-clip:text;
+color:transparent;
+}
+
+.realms{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:17px;
+}
+
+.realm{
+border:1px solid var(--tone);
+border-radius:12px;
+padding:20px 12px;
+text-align:center;
+background:linear-gradient(160deg,color-mix(in srgb,var(--tone) 22%,#10142e),#080d20);
+transition:.25s;
+}
+
+.realm:hover{
+transform:translateY(-7px);
+box-shadow:0 10px 35px color-mix(in srgb,var(--tone) 40%,transparent);
+}
+
+.realm img{
+width:100%;
+height:170px;
+object-fit:contain;
+filter:drop-shadow(0 0 15px color-mix(in srgb,var(--tone) 55%,transparent));
+}
+
+.realm h3{
+color:var(--tone);
+letter-spacing:2px;
+margin:12px 0 5px;
+}
+
+.realm small{color:#ddd}
+
+.split{
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:35px;
+align-items:center;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:1fr 1fr;
+grid-template-rows:180px 180px;
+gap:12px;
+}
+
+.tile{
+position:relative;
+overflow:hidden;
+border-radius:10px;
+border:1px solid #ffffff44;
+}
+
+.tile:first-child{grid-row:span 2}
+
+.tile img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.35s;
+}
+
+.tile:hover img{transform:scale(1.06)}
+
+.tile b{
+position:absolute;
+bottom:12px;
+left:14px;
+text-shadow:0 2px 8px #000;
+font-family:Cinzel;
+}
+
+.book,.character{
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:35px;
+align-items:center;
+}
+
+.book img{
+width:100%;
+max-height:260px;
+object-fit:contain;
+image-rendering:pixelated;
+filter:drop-shadow(0 0 25px #00d18a77);
+}
+
+.character img{
+max-height:230px;
+max-width:100%;
+display:block;
+margin:auto;
+image-rendering:pixelated;
+}
+
+footer{
+text-align:center;
+padding:45px 15px;
+color:#c5c8dc;
+}
+
+footer b{color:var(--gold)}
+
+/* CADASTRO E LOGIN */
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:30;
+background:#000c;
+place-items:center;
+padding:18px;
+}
+
+.modal.show{display:grid}
+
+.box{
+position:relative;
+width:min(430px,100%);
+background:#10152e;
+border:1px solid var(--gold);
+border-radius:14px;
+padding:30px;
+box-shadow:0 0 45px #9b72ff55;
+}
+
+.box h2{
+text-align:center;
+color:var(--gold);
+}
+
+.box input{
+width:100%;
+padding:13px;
+margin:6px 0;
+border-radius:6px;
+border:1px solid #52628c;
+background:#080d20;
+color:white;
+}
+
+.box input::placeholder{color:#aeb5d0}
+
+.box form button{
+width:100%;
+padding:14px;
+margin-top:10px;
+}
+
+.close{
+position:absolute;
+right:14px;
+top:8px;
+border:0;
+background:none;
+color:white;
+font-size:27px;
+}
+
+.switch{
+text-align:center;
+color:#ddd;
+font-size:13px;
+}
+
+.switch button{
+border:0;
+background:none;
+color:var(--blue);
+font-weight:900;
+}
+
+.notice{
+text-align:center;
+color:var(--gold);
+font-size:12px;
+line-height:1.5;
+overflow-wrap:anywhere;
+}
+
+/* TELA DE ACESSO */
+
+.access-screen{
+display:none;
+position:fixed;
+inset:0;
+z-index:100;
+background:
+linear-gradient(135deg,#080d20f5,#15102df5),
+url("assets/tela-inicial-castelo.jpg") center/cover;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+
+.access-screen.show{display:flex}
+
+.access-content{
+width:min(600px,100%);
+text-align:center;
+padding:45px 25px;
+border:1px solid #ffd36e88;
+border-radius:16px;
+background:#10152eef;
+box-shadow:0 0 60px #9b72ff44;
+}
+
+.access-content h1{
+font-size:clamp(38px,8vw,65px);
+margin:20px 0;
+}
+
+.access-content p{
+color:#ddd9f1;
+line-height:1.8;
+}
+
+.access-content .primary{
+display:inline-block;
+margin-top:25px;
+padding:17px 35px;
+}
+
+.logout{
+display:block;
+margin:25px auto 0;
+padding:10px 20px;
+color:#ddd;
+border:1px solid #ffffff44;
+background:transparent;
+border-radius:7px;
+}
+
+.player-welcome{
+color:var(--gold)!important;
+font-weight:900;
+}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:760px){
+.realms{grid-template-columns:repeat(2,1fr)}
+.split,.book,.character{grid-template-columns:1fr}
+.hero{min-height:570px}
+.gallery{grid-template-rows:145px 145px}
+}
+
+@media(max-width:560px){
+header{flex-wrap:wrap}
+nav{
+display:none;
+order:4;
+width:100%;
+flex-direction:column;
+gap:0;
+}
+nav.open{display:flex}
+nav a{padding:9px}
+.menu{display:block;order:3}
+.enter{margin-left:auto}
+.realm img{height:125px}
+.realm{padding:14px 8px}
+main section:not(.hero){
+margin:14px 10px;
+padding:35px 16px;
+}
+}
+</style>
+</head>
+
 <body>
-<header><a class="logo" href="#top">✦ MAGIC <span>WORLD</span></a><button class="menu" id="menu">☰</button><nav id="nav"><a href="#top">Início</a><a href="#reinos">Reinos</a><a href="#mundo">O mundo</a><a href="#magia">Magias</a></nav><button class="enter" id="enter">ENTRAR ↗</button></header>
+
+<header>
+<a class="logo" href="#top">✦ MAGIC <span>WORLD</span></a>
+
+<button class="menu" id="menu">☰</button>
+
+<nav id="nav">
+<a href="#top">Início</a>
+<a href="#reinos">Reinos</a>
+<a href="#mundo">O mundo</a>
+<a href="#magia">Magias</a>
+</nav>
+
+<button class="enter" id="enter">ENTRAR ↗</button>
+</header>
+
 <main>
-<section class="hero" id="top"><div class="hero-inner"><div class="kicker">✦ UM MUNDO · QUATRO REINOS · INFINITAS HISTÓRIAS ✦</div><h1>MAGIC<br><span>WORLD</span></h1><p>Sua jornada começa onde a magia encontra o desconhecido.</p><div class="actions"><a class="primary" href="#reinos">EXPLORAR OS REINOS →</a><a class="secondary" href="#mundo">CONHECER O MUNDO</a></div></div></section>
-<section id="reinos"><div class="heading"><div class="kicker">✦ ESCOLHA SEU DESTINO ✦</div><h2>Quatro reinos, <span class="rainbow">quatro essências.</span></h2><p>Cada reino guarda uma cultura, uma história e mistérios esperando para serem descobertos.</p></div><div class="realms">
-<a class="realm" style="--tone:#00df91" href="#magia"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/clover/brasao-clover.webp" alt="Brasão Clover"><h3>CLOVER</h3><small>O reino dos trevos</small></a>
-<a class="realm" style="--tone:#42c8ff" href="#magia"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/diamond/brasao-diamond.webp" alt="Brasão Diamond"><h3>DIAMOND</h3><small>O reino dos diamantes</small></a>
-<a class="realm" style="--tone:#ff4968" href="#magia"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/heart/brasao-heart.webp" alt="Brasão Heart"><h3>HEART</h3><small>O reino dos corações</small></a>
-<a class="realm" style="--tone:#9b72ff" href="#magia"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/spade/brasao-spade.webp" alt="Brasão Spade"><h3>SPADE</h3><small>O reino das espadas</small></a>
-</div></section>
-<section class="split" id="mundo"><div class="copy"><div class="kicker">✦ UM UNIVERSO PARA EXPLORAR ✦</div><h2>Além dos mapas,<br><span class="rainbow">existem lendas.</span></h2><p>Atravesse florestas encantadas, visite cidades distantes e descubra lugares onde a magia faz parte da vida cotidiana.</p></div><div class="gallery">
-<div class="tile"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/cenarios/castelo-magico.webp" alt="Castelo mágico"><b>Castelos mágicos</b></div>
-<div class="tile"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/cenarios/floresta-encantada.webp" alt="Floresta encantada"><b>Florestas encantadas</b></div>
-<div class="tile"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/cenarios/cidade-oriental.webp" alt="Cidade oriental"><b>Cidades distantes</b></div>
-</div></section>
-<section class="book" id="magia"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/magias/grimorio-verde.webp" alt="Grimório"><div class="copy"><div class="kicker">✦ CONHECIMENTO ANTIGO ✦</div><h2>O poder está <span class="rainbow">nas suas mãos.</span></h2><p>Abra seu grimório, estude os mistérios arcanos e descubra o potencial da magia.</p><div class="actions" style="justify-content:flex-start"><button class="primary" id="register">ABRIR GRIMÓRIO ✦</button><button class="secondary" id="login">ENTRAR →</button></div></div></section>
-<section class="character"><img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/personagens/personagem-base.webp" alt="Personagem pixel art"><div class="copy"><div class="kicker">✦ SUA HISTÓRIA, SUAS ESCOLHAS ✦</div><h2>Crie sua própria <span class="rainbow">lenda.</span></h2><p>Prepare-se para criar seu personagem, escolher seu caminho e descobrir o que espera por você nos quatro reinos.</p></div></section>
-</main><footer><b>✦ MAGIC WORLD RPG</b><p>Um mundo de possibilidades espera por você.</p>© 2026 Magic World RPG</footer>
-<div class="modal" id="modal"><div class="box"><button class="close" id="close">×</button><h2 id="title">Entre no Magic World</h2><form id="form"><input id="name" placeholder="Nome do jogador" required><input type="email" placeholder="Seu e-mail" required><input type="password" placeholder="Sua senha (mínimo 8 caracteres)" minlength="8" required><button class="primary">CONTINUAR ✦</button></form><p class="notice" id="notice">A interface está pronta. Para autenticação real, conecte este formulário ao banco de dados do projeto.</p><p class="switch" id="switch">Já possui uma conta? <button id="toLogin">Entrar</button></p></div></div>
+
+<section class="hero" id="top">
+<div class="hero-inner">
+
+<div class="kicker">
+✦ UM MUNDO · QUATRO REINOS · INFINITAS HISTÓRIAS ✦
+</div>
+
+<h1>MAGIC<br><span>WORLD</span></h1>
+
+<p>Sua jornada começa onde a magia encontra o desconhecido.</p>
+
+<div class="actions">
+<a class="primary" href="#reinos">EXPLORAR OS REINOS →</a>
+<a class="secondary" href="#mundo">CONHECER O MUNDO</a>
+</div>
+
+</div>
+</section>
+
+<section id="reinos">
+
+<div class="heading">
+<div class="kicker">✦ ESCOLHA SEU DESTINO ✦</div>
+
+<h2>Quatro reinos, <span class="rainbow">quatro essências.</span></h2>
+
+<p>Cada reino guarda uma cultura, uma história e mistérios esperando para serem descobertos.</p>
+</div>
+
+<div class="realms">
+
+<a class="realm" style="--tone:#00df91" href="#magia">
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/clover/brasao-clover.webp" alt="Brasão Clover">
+<h3>CLOVER</h3>
+<small>O reino dos trevos</small>
+</a>
+
+<a class="realm" style="--tone:#42c8ff" href="#magia">
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/diamond/brasao-diamond.webp" alt="Brasão Diamond">
+<h3>DIAMOND</h3>
+<small>O reino dos diamantes</small>
+</a>
+
+<a class="realm" style="--tone:#ff4968" href="#magia">
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/heart/brasao-heart.webp" alt="Brasão Heart">
+<h3>HEART</h3>
+<small>O reino dos corações</small>
+</a>
+
+<a class="realm" style="--tone:#9b72ff" href="#magia">
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/reinos/spade/brasao-spade.webp" alt="Brasão Spade">
+<h3>SPADE</h3>
+<small>O reino das espadas</small>
+</a>
+
+</div>
+</section>
+
+<section class="split" id="mundo">
+
+<div class="copy">
+<div class="kicker">✦ UM UNIVERSO PARA EXPLORAR ✦</div>
+
+<h2>Além dos mapas,<br><span class="rainbow">existem lendas.</span></h2>
+
+<p>Atravesse florestas encantadas, visite cidades distantes e descubra lugares onde a magia faz parte da vida cotidiana.</p>
+</div>
+
+<div class="gallery">
+
+<div class="tile">
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/cenarios/castelo-magico.webp" alt="Castelo mágico">
+<b>Castelos mágicos</b>
+</div>
+
+<div class="tile">
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/cenarios/floresta-encantada.webp" alt="Floresta encantada">
+<b>Florestas encantadas</b>
+</div>
+
+<div class="tile">
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/cenarios/cidade-oriental.webp" alt="Cidade oriental">
+<b>Cidades distantes</b>
+</div>
+
+</div>
+</section>
+
+<section class="book" id="magia">
+
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/magias/grimorio-verde.webp" alt="Grimório">
+
+<div class="copy">
+
+<div class="kicker">✦ CONHECIMENTO ANTIGO ✦</div>
+
+<h2>O poder está <span class="rainbow">nas suas mãos.</span></h2>
+
+<p>Abra seu grimório, estude os mistérios arcanos e descubra o potencial da magia.</p>
+
+<div class="actions" style="justify-content:flex-start">
+
+<button class="primary" id="register">
+ABRIR GRIMÓRIO ✦
+</button>
+
+<button class="secondary" id="login">
+ENTRAR →
+</button>
+
+</div>
+</div>
+</section>
+
+<section class="character">
+
+<img src="https://fs0669219-ops.github.io/Magic-World-RPG-1.0/assets/personagens/personagem-base.webp" alt="Personagem pixel art">
+
+<div class="copy">
+
+<div class="kicker">✦ SUA HISTÓRIA, SUAS ESCOLHAS ✦</div>
+
+<h2>Crie sua própria <span class="rainbow">lenda.</span></h2>
+
+<p>Prepare-se para criar seu personagem, escolher seu caminho e descobrir o que espera por você nos quatro reinos.</p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<b>✦ MAGIC WORLD RPG</b>
+<p>Um mundo de possibilidades espera por você.</p>
+© 2026 Magic World RPG
+</footer>
+
+<!-- MODAL DE CADASTRO E LOGIN -->
+
+<div class="modal" id="modal">
+
+<div class="box">
+
+<button class="close" id="close">×</button>
+
+<h2 id="title">Abra seu grimório</h2>
+
+<form id="form">
+
+<input
+id="name"
+type="text"
+placeholder="Nome do jogador"
+required
+>
+
+<input
+id="email"
+type="email"
+placeholder="Seu e-mail"
+required
+>
+
+<input
+id="password"
+type="password"
+placeholder="Sua senha (mínimo 8 caracteres)"
+minlength="8"
+required
+>
+
+<button class="primary" id="submitButton" type="submit">
+CRIAR CONTA ✦
+</button>
+
+</form>
+
+<p class="notice" id="notice">
+Sua jornada pelo mundo mágico começa aqui.
+</p>
+
+<p class="switch" id="switch">
+Já possui uma conta?
+<button type="button" id="toLogin">Entrar</button>
+</p>
+
+</div>
+</div>
+
+<!-- TELA DE ACESSO AO JOGO -->
+
+<div class="access-screen" id="accessScreen">
+
+<div class="access-content">
+
+<div class="kicker">
+✦ SEU DESTINO ESTÁ ESPERANDO ✦
+</div>
+
+<h1>
+MAGIC<br>
+<span class="rainbow">WORLD RPG</span>
+</h1>
+
+<p class="player-welcome" id="playerWelcome"></p>
+
+<p>Seu grimório está esperando por você.</p>
+
+<p>Acesse o mundo mágico de Clover.</p>
+
+<a
+href="COLOQUE_AQUI_O_LINK_DO_JOGO"
+class="primary"
+id="downloadButton"
+target="_blank"
+rel="noopener noreferrer"
+>
+BAIXAR O JOGO ↓
+</a>
+
+<button class="logout" id="logout">
+SAIR DA CONTA
+</button>
+
+</div>
+</div>
+
+<!-- SUPABASE -->
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const SUPABASE_URL = "https://gmrtxkntjwkdaspbvefd.supabase.co";
-const SUPABASE_KEY = "sb_publishable_J4txUGFypJ0p2nbKOrYeDA_A_4OxuC5";
+
+<script>
+
+// ========================================
+// CONFIGURAÇÃO SUPABASE
+// ========================================
+
+const SUPABASE_URL =
+"https://gmrtxkntjwkdaspbvefd.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_J4txUGFypJ0p2nbKOrYeDA_A_4OxuC5";
 
 const supabase = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
-const nav=document.getElementById('nav');document.getElementById('menu').onclick=()=>nav.classList.toggle('open');nav.querySelectorAll('a').forEach(a=>a.onclick=()=>nav.classList.remove('open'));
-const modal=document.getElementById('modal'),title=document.getElementById('title'),form=document.getElementById('form'),name=document.getElementById('name'),notice=document.getElementById('notice'),sw=document.getElementById('switch');
-function open(mode){modal.classList.add('show');let reg=mode==='register';title.textContent=reg?'Abra seu grimório':'Entre no Magic World';name.hidden=!reg;name.required=reg;form.reset();notice.textContent='A interface está pronta. Para autenticação real, conecte este formulário ao banco de dados do projeto.';sw.innerHTML=reg?'Já possui uma conta? <button id="toLogin">Entrar</button>':'Ainda não tem conta? <button id="toRegister">Criar conta</button>';let b=sw.querySelector('button');b.onclick=()=>open(reg?'login':'register')}
-['enter','login'].forEach(id=>document.getElementById(id).onclick=()=>open('login'));document.getElementById('register').onclick=()=>open('register');document.getElementById('close').onclick=()=>modal.classList.remove('show');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('show')};form.onsubmit=e=>{e.preventDefault();notice.textContent='Tela demonstrativa: falta conectar o cadastro e login ao serviço de autenticação do projeto.'};
-</script></body></html>
+
+// ========================================
+// ELEMENTOS
+// ========================================
+
+const nav = document.getElementById("nav");
+const modal = document.getElementById("modal");
+const form = document.getElementById("form");
+
+const title = document.getElementById("title");
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+
+const notice = document.getElementById("notice");
+const switchArea = document.getElementById("switch");
+const submitButton = document.getElementById("submitButton");
+
+const accessScreen = document.getElementById("accessScreen");
+const playerWelcome = document.getElementById("playerWelcome");
+
+let currentMode = "register";
+let busy = false;
+
+// ========================================
+// MENU
+// ========================================
+
+document.getElementById("menu").onclick = () => {
+nav.classList.toggle("open");
+};
+
+nav.querySelectorAll("a").forEach(link => {
+link.onclick = () => nav.classList.remove("open");
+});
+
+// ========================================
+// MODAL
+// ========================================
+
+function openModal(mode) {
+
+currentMode = mode;
+
+modal.classList.add("show");
+
+form.reset();
+
+const isRegister = mode === "register";
+
+title.textContent = isRegister
+? "Abra seu grimório"
+: "Entre no Magic World";
+
+nameInput.hidden = !isRegister;
+nameInput.required = isRegister;
+
+submitButton.textContent = isRegister
+? "CRIAR CONTA ✦"
+: "ENTRAR NO MUNDO →";
+
+notice.textContent = isRegister
+? "Crie sua conta para começar sua jornada."
+: "Entre com os dados da sua conta.";
+
+switchArea.innerHTML = isRegister
+? 'Já possui uma conta? <button type="button" id="toLogin">Entrar</button>'
+: 'Ainda não tem conta? <button type="button" id="toRegister">Abrir grimório</button>';
+
+document.getElementById("toLogin")?.addEventListener("click", () => {
+openModal("login");
+});
+
+document.getElementById("toRegister")?.addEventListener("click", () => {
+openModal("register");
+});
+
+}
+
+document.getElementById("register").onclick = () => {
+openModal("register");
+};
+
+document.getElementById("login").onclick = () => {
+openModal("login");
+};
+
+document.getElementById("enter").onclick = () => {
+openModal("login");
+};
+
+// ========================================
+// FECHAR MODAL
+// ========================================
+
+document.getElementById("close").onclick = () => {
+modal.classList.remove("show");
+};
+
+modal.onclick = event => {
+if (event.target === modal) {
+modal.classList.remove("show");
+}
+};
+
+// ========================================
+// MOSTRAR TELA DE ACESSO
+// ========================================
+
+function showGameAccess(user) {
+
+const playerName =
+user.user_metadata?.player_name ||
+user.email?.split("@")[0] ||
+"Jogador";
+
+playerWelcome.textContent = "Bem-vindo, " + playerName + "!";
+
+modal.classList.remove("show");
+accessScreen.classList.add("show");
+
+window.scrollTo(0, 0);
+
+}
+
+// ========================================
+// CADASTRO E LOGIN
+// ========================================
+
+form.addEventListener("submit", async event => {
+
+event.preventDefault();
+
+if (busy) return;
+
+busy = true;
+
+submitButton.disabled = true;
+submitButton.textContent = "AGUARDE...";
+
+const email = emailInput.value.trim();
+const password = passwordInput.value;
+const playerName = nameInput.value.trim();
+
+notice.textContent = "Conectando ao mundo mágico...";
+
+try {
+
+// CADASTRO
+
+if (currentMode === "register") {
+
+if (!playerName) {
+throw new Error("Digite o nome do jogador.");
+}
+
+const { data, error } = await supabase.auth.signUp({
+
+email: email,
+password: password,
+
+options: {
+data: {
+player_name: playerName
+}
+}
+
+});
+
+if (error) throw error;
+
+if (!data.user) {
+throw new Error("Não foi possível criar sua conta.");
+}
+
+// Se a confirmação de e-mail estiver ativada,
+// não existe sessão ainda: o jogador deverá confirmar
+// a conta e depois entrar normalmente.
+
+if (!data.session) {
+
+notice.textContent =
+"Conta criada! Verifique seu e-mail para confirmar o cadastro e depois faça login.";
+
+return;
+
+}
+
+showGameAccess(data.user);
+
+return;
+
+}
+
+// LOGIN
+
+const { data, error } =
+await supabase.auth.signInWithPassword({
+
+email: email,
+password: password
+
+});
+
+if (error) throw error;
+
+if (!data.session) {
+throw new Error("Não foi possível iniciar sua sessão.");
+}
+
+showGameAccess(data.user);
+
+} catch (error) {
+
+notice.textContent = error.message;
+
+} finally {
+
+busy = false;
+submitButton.disabled = false;
+
+submitButton.textContent =
+currentMode === "register"
+? "CRIAR CONTA ✦"
+: "ENTRAR NO MUNDO →";
+
+}
+
+});
+
+// ========================================
+// VERIFICAR SESSÃO AO ABRIR
+// ========================================
+
+async function checkSession() {
+
+const { data, error } = await supabase.auth.getSession();
+
+if (error) {
+console.error("Erro de sessão:", error.message);
+return;
+}
+
+if (data.session) {
+showGameAccess(data.session.user);
+}
+
+}
+
+checkSession();
+
+// ========================================
+// ACOMPANHAR ALTERAÇÕES DE AUTENTICAÇÃO
+// ========================================
+
+supabase.auth.onAuthStateChange((event, session) => {
+
+if (event === "SIGNED_OUT") {
+accessScreen.classList.remove("show");
+}
+
+});
+
+// ========================================
+// SAIR DA CONTA
+// ========================================
+
+document.getElementById("logout").onclick = async () => {
+
+if (busy) return;
+
+const button = document.getElementById("logout");
+
+button.disabled = true;
+button.textContent = "SAINDO...";
+
+try {
+
+const { error } = await supabase.auth.signOut();
+
+if (error) throw error;
+
+accessScreen.classList.remove("show");
+modal.classList.remove("show");
+
+window.scrollTo(0, 0);
+
+} catch (error) {
+
+alert("Erro ao sair: " + error.message);
+
+} finally {
+
+button.disabled = false;
+button.textContent = "SAIR DA CONTA";
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
